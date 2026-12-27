@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>taroverture style - compare</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    #maps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      height: 100%;
+      background: #ccc;
+    }
+    /* Stack the maps on narrow screens */
+    @media (max-width: 800px) {
+      #maps {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 1fr);
+      }
+    }
+    .pane {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+    }
+    .map {
+      position: absolute;
+      inset: 0;
+    }
+    .label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      color: #333;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .label a {
+      margin-left: 8px;
+      color: #2f6fbf;
+      font-weight: 400;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="maps">
+    <div class="pane">
+      <div id="map-style" class="map"></div>
+      <div class="label">taroverture style <a id="back-link" href="./index.html">地図に戻る</a></div>
+    </div>
+    <div class="pane">
+      <div id="map-osm" class="map"></div>
+      <div class="label">OpenStreetMap</div>
+    </div>
+    <div class="pane">
+      <div id="map-gsi" class="map"></div>
+      <div class="label">地理院地図（標準地図）</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
+    import { Protocol } from 'https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/+esm';
+
+    const protocol = new Protocol();
+    maplibregl.addProtocol('pmtiles', protocol.tile);
+
+    const rasterStyle = (tiles, maxzoom, attribution) => ({
+      version: 8,
+      sources: {
+        raster: { type: 'raster', tiles: [tiles], tileSize: 256, maxzoom, attribution },
+      },
+      layers: [{ id: 'raster', type: 'raster', source: 'raster' }],
+    });
+
+    // The style map owns the URL hash; the raster maps follow it
+    const styleMap = new maplibregl.Map({
+      container: 'map-style',
+      style: './style.json',
+      hash: true,
+      maxPitch: 85,
+    });
+
+    const camera = () => ({
+      center: styleMap.getCenter(),
+      zoom: styleMap.getZoom(),
+      bearing: styleMap.getBearing(),
+      pitch: styleMap.getPitch(),
+    });
+
+    const osmMap = new maplibregl.Map({
+      container: 'map-osm',
+      style: rasterStyle(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        19,
+        '<a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>',
+      ),
+      maxPitch: 85,
+      ...camera(),
+    });
+
+    const gsiMap = new maplibregl.Map({
+      container: 'map-gsi',
+      style: rasterStyle(
+        'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
+        18,
+        '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',
+      ),
+      maxPitch: 85,
+      ...camera(),
+    });
+
+    const maps = [styleMap, osmMap, gsiMap];
+    for (const map of maps) {
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+      map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
+    }
+
+    // Keep all three cameras in sync, whichever map the user moves
+    let syncing = false;
+    for (const source of maps) {
+      source.on('move', () => {
+        if (syncing) return;
+        syncing = true;
+        const view = {
+          center: source.getCenter(),
+          zoom: source.getZoom(),
+          bearing: source.getBearing(),
+          pitch: source.getPitch(),
+        };
+        for (const target of maps) {
+          if (target !== source) target.jumpTo(view);
+        }
+        syncing = false;
+      });
+    }
+    // style.json's center/zoom apply once it loads (unless the URL has a hash)
+    styleMap.once('load', () => {
+      for (const target of [osmMap, gsiMap]) target.jumpTo(camera());
+    });
+
+    // Keep the current position when going back to the main viewer
+    const backLink = document.getElementById('back-link');
+    backLink.addEventListener('click', () => { backLink.href = `./index.html${location.hash}`; });
+  </script>
+</body>
+</html>
