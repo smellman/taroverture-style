@@ -1,0 +1,27 @@
+{
+  "name": "taroverture-style",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "generate_sprite": "node generate_sprite.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "type": "module",
+  "devDependencies": {
+    "@rapideditor/temaki": "^5.13.0",
+    "@unvt/charites": "^2.1.16",
+    "@unvt/sprite-one": "^0.1.6"
+  }
+}
