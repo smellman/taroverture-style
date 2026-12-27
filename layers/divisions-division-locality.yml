@@ -1,0 +1,44 @@
+id: divisions-division-locality
+type: symbol
+source: divisions
+source-layer: division
+minzoom: 4
+maxzoom: 13
+# Show only prominent cities at low zoom
+filter:
+  - all
+  - ["==", ["get", "subtype"], "locality"]
+  - ["has", "@name"]
+  - - step
+    - ["zoom"]
+    - [">=", ["coalesce", ["get", "@prominence"], 0], 85]
+    - 6
+    - [">=", ["coalesce", ["get", "@prominence"], 0], 75]
+    - 8
+    - [">=", ["coalesce", ["get", "@prominence"], 0], 65]
+    - 10
+    - true
+layout:
+  symbol-sort-key: ["-", 100, ["coalesce", ["get", "@prominence"], 0]]
+  text-field: ["get", "@name"]
+  text-font:
+    - case
+    - ["has", "capital_of_divisions"]
+    - ["literal", "$font-bold"]
+    - ["literal", "$font-regular"]
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 4
+    - ["interpolate", ["linear"], ["coalesce", ["get", "@prominence"], 50], 50, 10, 100, 14]
+    - 8
+    - ["interpolate", ["linear"], ["coalesce", ["get", "@prominence"], 50], 50, 11, 100, 18]
+    - 12
+    - ["interpolate", ["linear"], ["coalesce", ["get", "@prominence"], 50], 50, 13, 100, 20]
+  text-max-width: 8
+  text-padding: 10
+paint:
+  text-color: "$label"
+  text-halo-color: "$halo"
+  text-halo-width: 1.5

@@ -1,0 +1,33 @@
+id: base-water-label-line
+type: symbol
+source: base
+source-layer: water
+minzoom: 13
+# Rivers from z13, canals and streams from z16
+filter:
+  - all
+  - ["==", ["geometry-type"], "LineString"]
+  - ["has", "@name"]
+  - - step
+    - ["zoom"]
+    - ["==", ["get", "class"], "river"]
+    - 16
+    - ["match", ["get", "class"], [river, canal, stream], true, false]
+layout:
+  symbol-placement: line
+  symbol-spacing: 400
+  text-field: ["get", "@name"]
+  text-font: "$font-italic"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 13
+    - 10
+    - 18
+    - 13
+  text-letter-spacing: 0.1
+paint:
+  text-color: "$water-label"
+  text-halo-color: "rgba(255,255,255,0.8)"
+  text-halo-width: 1.2

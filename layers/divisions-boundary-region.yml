@@ -1,0 +1,24 @@
+id: divisions-boundary-region
+type: line
+source: divisions
+source-layer: division_boundary
+minzoom: 3
+filter:
+  - all
+  - ["==", ["get", "subtype"], "region"]
+  - ["==", ["get", "class"], "land"]
+layout:
+  line-join: round
+paint:
+  line-color: "#bba9cb"
+  line-width:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 3
+    - 0.4
+    - 8
+    - 1
+    - 14
+    - 1.8
+  line-dasharray: [4, 2]

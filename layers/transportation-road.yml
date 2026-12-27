@@ -1,0 +1,19 @@
+id: transportation-road
+type: line
+source: transportation
+source-layer: segment
+minzoom: 5
+filter:
+  - all
+  - ["==", ["get", "subtype"], "road"]
+  - "$is-road-class"
+  - ["!", "$is-road-tunnel"]
+  - ["!", "$is-road-bridge"]
+  - ["!", "$is-road-indoor"]
+layout:
+  line-cap: round
+  line-join: round
+  line-sort-key: "$road-sort"
+paint:
+  line-color: "$road-color"
+  line-width: "$road-width"

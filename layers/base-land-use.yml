@@ -1,0 +1,54 @@
+id: base-land-use
+type: fill
+source: base
+source-layer: land_use
+minzoom: 10
+filter:
+  - all
+  - ["==", ["geometry-type"], "Polygon"]
+  - ["has", "subtype"]
+paint:
+  fill-color:
+    - match
+    - ["get", "subtype"]
+    - park
+    - "$park"
+    - [recreation, golf]
+    - "#cfe8c2"
+    - [managed, horticulture]
+    - "#dcefd0"
+    - agriculture
+    - "#eef1dc"
+    - cemetery
+    - "#d9e5d2"
+    - protected
+    - "#d6ebcb"
+    - education
+    - "#f2ebdf"
+    - medical
+    - "#f7e2e2"
+    - religious
+    - "#efe7dd"
+    - residential
+    - "#efebe6"
+    - developed
+    - "#f0e9ea"
+    - construction
+    - "#ebe5da"
+    - pedestrian
+    - "#efece8"
+    - transportation
+    - "#e9e6e2"
+    - entertainment
+    - "#f2e5ee"
+    - military
+    - "#ece2dd"
+    - "rgba(0,0,0,0)"
+  fill-opacity:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 10
+    - 0.6
+    - 13
+    - 1

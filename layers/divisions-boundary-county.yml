@@ -1,0 +1,22 @@
+id: divisions-boundary-county
+type: line
+source: divisions
+source-layer: division_boundary
+minzoom: 8
+filter:
+  - all
+  - ["==", ["get", "subtype"], "county"]
+  - ["==", ["get", "class"], "land"]
+layout:
+  line-join: round
+paint:
+  line-color: "#cdc4d6"
+  line-width:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 8
+    - 0.4
+    - 14
+    - 1.2
+  line-dasharray: [3, 2]

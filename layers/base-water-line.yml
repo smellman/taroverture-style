@@ -1,0 +1,24 @@
+id: base-water-line
+type: line
+source: base
+source-layer: water
+minzoom: 8
+filter:
+  - ==
+  - ["geometry-type"]
+  - LineString
+layout:
+  line-cap: round
+  line-join: round
+paint:
+  line-color: "$water"
+  line-width:
+    - interpolate
+    - ["exponential", 1.4]
+    - ["zoom"]
+    - 8
+    - ["match", ["get", "class"], "river", 0.6, 0.2]
+    - 13
+    - ["match", ["get", "class"], "river", 2, "canal", 1.5, 0.8]
+    - 18
+    - ["match", ["get", "class"], "river", 8, "canal", 6, 3]

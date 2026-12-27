@@ -1,0 +1,40 @@
+id: base-land-cover
+type: fill
+source: base
+source-layer: land_cover
+paint:
+  fill-color:
+    - match
+    - ["get", "subtype"]
+    - forest
+    - "#d4e8c9"
+    - shrub
+    - "#e0ead0"
+    - grass
+    - "#e4efd6"
+    - crop
+    - "#eef0dc"
+    - mangrove
+    - "#cde4d6"
+    - moss
+    - "#e2ead6"
+    - wetland
+    - "#d8ece4"
+    - barren
+    - "#ede8de"
+    - snow
+    - "#fbfcfd"
+    - urban
+    - "#ebe7e1"
+    - "$background"
+  fill-opacity:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 0
+    - 1
+    - 10
+    - 0.6
+    - 14
+    - 0.3
+  fill-antialias: false

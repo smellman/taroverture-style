@@ -1,0 +1,25 @@
+id: base-bathymetry
+type: fill
+source: base
+source-layer: bathymetry
+maxzoom: 10
+# Depth bands are nested (depth 0 covers the whole sea, deeper bands are subsets)
+# and split into grid cells. Some cells have no depth; skip them.
+# Each band adds the same small opacity, so a missing cell only drops one subtle step.
+filter:
+  - all
+  - ["has", "depth"]
+  - [">", ["get", "depth"], 0]
+paint:
+  fill-color: "$water-deep"
+  fill-opacity:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 0
+    - 0.035
+    - 7
+    - 0.03
+    - 10
+    - 0
+  fill-antialias: false

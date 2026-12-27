@@ -1,0 +1,29 @@
+id: transportation-path
+type: line
+source: transportation
+source-layer: segment
+minzoom: 15
+filter:
+  - all
+  - ["==", ["get", "subtype"], "road"]
+  - "$is-path-class"
+  - ["!", "$is-road-tunnel"]
+  - ["!", "$is-road-indoor"]
+paint:
+  line-color:
+    - match
+    - ["get", "class"]
+    - cycleway
+    - "#7fb0dc"
+    - steps
+    - "#c9a27e"
+    - "#c9bfb3"
+  line-width:
+    - interpolate
+    - ["exponential", 1.5]
+    - ["zoom"]
+    - 15
+    - 0.7
+    - 18
+    - 2
+  line-dasharray: [2, 1]

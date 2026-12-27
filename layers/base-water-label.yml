@@ -1,0 +1,35 @@
+id: base-water-label
+type: symbol
+source: base
+source-layer: water
+minzoom: 5
+# Big water first: sea/bay from z5, lakes from z11, ponds and moats only from z15
+filter:
+  - all
+  - ["==", ["geometry-type"], "Polygon"]
+  - ["has", "@name"]
+  - - step
+    - ["zoom"]
+    - ["match", ["get", "class"], [ocean, sea, bay, strait], true, false]
+    - 11
+    - ["match", ["get", "class"], [ocean, sea, bay, strait, lake, lagoon, reservoir], true, false]
+    - 15
+    - ["match", ["get", "class"], [ocean, sea, bay, strait, lake, lagoon, reservoir, river, canal, moat, pond, basin], true, false]
+layout:
+  text-field: ["get", "@name"]
+  text-font: "$font-italic"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 5
+    - ["match", ["get", "class"], [ocean, sea, bay, strait], 12, 10]
+    - 16
+    - ["match", ["get", "class"], [ocean, sea, bay, strait], 16, 13]
+  text-letter-spacing: 0.1
+  text-max-width: 6
+  text-padding: 8
+paint:
+  text-color: "$water-label"
+  text-halo-color: "rgba(255,255,255,0.8)"
+  text-halo-width: 1.2

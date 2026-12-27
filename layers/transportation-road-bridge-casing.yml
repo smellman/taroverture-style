@@ -1,0 +1,17 @@
+id: transportation-road-bridge-casing
+type: line
+source: transportation
+source-layer: segment
+minzoom: 12
+filter:
+  - all
+  - ["==", ["get", "subtype"], "road"]
+  - "$is-road-class"
+  - "$is-road-bridge"
+  - ["!", "$is-road-tunnel"]
+layout:
+  line-join: round
+  line-sort-key: "$road-sort"
+paint:
+  line-color: "#c9c0b4"
+  line-width: "$road-casing-width"

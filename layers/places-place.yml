@@ -1,0 +1,299 @@
+id: places-place
+type: symbol
+source: places
+source-layer: place
+minzoom: 15
+filter:
+  - all
+  - ["has", "@name"]
+  # Few, reliable POIs at z15; more as you zoom in
+  - - step
+    - ["zoom"]
+    - [">=", ["coalesce", ["get", "confidence"], 0], 0.9]
+    - 16
+    - [">=", ["coalesce", ["get", "confidence"], 0], 0.75]
+    - 17
+    - [">=", ["coalesce", ["get", "confidence"], 0], 0.5]
+  - ["!=", ["get", "operating_status"], "permanently_closed"]
+layout:
+  # Higher confidence wins collisions
+  symbol-sort-key: ["-", 1, ["coalesce", ["get", "confidence"], 0]]
+  icon-image:
+    - match
+    - ["get", "basic_category"]
+    # food & drink
+    - [restaurant, casual_eatery, food_court, food_service, food_and_drink]
+    - food
+    - fast_food_restaurant
+    - sandwich
+    - [cafe, coffee_shop]
+    - coffee
+    - [bar, lounge, alcoholic_beverage_venue, nightlife_venue, brewery, distillery]
+    - bottles
+    - [non_alcoholic_beverage_venue, smoothie_juice_bar]
+    - bubble_tea
+    - food_truck_stand
+    - catering
+    - winery
+    - grapes
+    # shopping
+    - [fashion_and_apparel_store, second_hand_store]
+    - clothes_hanger
+    - [shopping, specialty_store, discount_store, superstore, warehouse_club_store, department_store, shopping_mall]
+    - shopping_mall
+    - food_and_beverage_store
+    - bread
+    - convenience_store
+    - milk_jug
+    - [farmers_market, market]
+    - grapes
+    - hardware_home_and_garden_store
+    - tools
+    - flowers_and_gifts_store
+    - florist
+    - personal_care_and_beauty_store
+    - lipstick
+    - books_music_and_video_store
+    - book_store
+    - electronics_store
+    - electronic
+    - arts_crafts_and_hobby_store
+    - needle_and_spool
+    - sporting_goods_store
+    - tennis
+    - toys_and_games_store
+    - dice
+    - office_supply_store
+    - briefcase
+    - animal_and_pet_store
+    - pet_store
+    - vehicle_parts_store
+    - tire
+    - musical_instrument_and_pro_audio_store
+    - speaker
+    - pharmacy_and_drug_store
+    - pharmacy
+    - [auto_dealer, vehicle_dealer]
+    - car_dealer
+    - kiosk
+    - poster_box
+    # services
+    - [attorney_or_law_firm, legal_service]
+    - lawyer
+    - [financial_service, bank_or_credit_union]
+    - money_hand
+    - atm
+    - atm
+    - [real_estate_service, housing_or_property_service]
+    - real_estate_agency
+    - [home_service, building_or_construction_service]
+    - toolbox
+    - personal_or_beauty_service
+    - beauty_salon
+    - wellness_service
+    - spa
+    - event_or_party_service
+    - balloon
+    - [travel_service, travel_and_transportation]
+    - suitcase
+    - laundry_service
+    - laundry
+    - [shipping_or_delivery_service, b2b_transportation_and_storage_service]
+    - truck
+    - [rental_service, recreational_equipment_rental]
+    - suitcase_key
+    - animal_or_pet_service
+    - pet_grooming
+    - telecommunications_service
+    - telephone
+    - security_service
+    - security_camera
+    - storage_facility
+    - storage_rental
+    - [automotive_service, vehicle_service]
+    - car_wash
+    - [psychic_advising, astrological_advising, spiritual_advising]
+    - psychic
+    - taxi_or_ride_share_service
+    - taxi_stand
+    - printing_service
+    - portrait
+    - [manufacturer, industrial_facility_or_service, b2b_industrial_and_machine_service]
+    - crane
+    # health
+    - physical_medicine_and_rehabilitation
+    - physiotherapist
+    - [health_care, specialized_health_care, medical_service, primary_care_or_general_clinic, outpatient_care_facility, diagnostics_imaging_or_lab_service, surgery, specialized_medical_facility, reproductive_perinatal_and_womens_care, pediatric_clinic, urgent_care_clinic, behavioral_or_mental_health_clinic, complementary_and_alternative_medicine, hospital, emergency_department, emergency_or_urgent_care_facility, dental_clinic, vision_or_eye_care_clinic]
+    - briefcase_cross
+    # social
+    - [social_or_community_service, family_service, senior_living_facility, food_bank, youth_organization, community_center, social_club]
+    - social_facility
+    # education
+    - library
+    - library
+    - [college_university, education, place_of_learning, specialty_school, educational_service, tutoring_service, elementary_school, high_school, middle_school, preschool, educational_facility, campus_building, school_district_office, research_institute]
+    - school
+    # culture & entertainment
+    - [art_gallery, arts_and_entertainment, arts_and_crafts_space, cultural_center]
+    - portrait_framed
+    - museum
+    - museum
+    - [historic_site, memorial_site]
+    - plaque
+    - monument
+    - obelisk
+    - sculpture_statue
+    - statue
+    - street_art
+    - sculpture
+    - [music_venue, dance_club, radio_station]
+    - speaker
+    - [performing_arts_venue, theatre_venue, comedy_club]
+    - curtains
+    - movie_theater
+    - movie_rental
+    - [event_venue, festival_venue, fairgrounds]
+    - tents
+    - castle
+    - domed_tower
+    - [amusement_park, amusement_attraction]
+    - amusement_park
+    - [arcade, gaming_venue]
+    - table_soccer
+    - casino
+    - casino
+    - adult_entertainment_venue
+    - heart
+    # religion
+    - hindu_place_of_worship
+    - hinduism
+    - buddhist_place_of_worship
+    - paifang
+    - christian_place_of_worship
+    - mountain_cross
+    - muslim_place_of_worship
+    - domed_tower
+    # government & civic
+    - [government_office, government_department, community_and_government, civic_organization, civic_center, political_organization, labor_union]
+    - town_hall
+    - courthouse
+    - courthouse
+    - embassy
+    - embassy
+    - [police_station, public_safety_service]
+    - police_officer
+    - fire_station
+    - fire_hydrant
+    # recreation & nature
+    - [park, national_park, nature_reserve]
+    - tree_and_bench
+    - garden
+    - garden_bed
+    - dog_park
+    - dog_shelter
+    - playground
+    - play_structure
+    - [gym, fitness_studio]
+    - gym
+    - [sport_or_fitness_facility, sports_and_recreation, sport_or_recreation_club, sports_complex, sport_court, sport_field, sport_league, sport_team]
+    - tennis
+    - stadium_arena
+    - bleachers
+    - [golf_course, country_club]
+    - golf_green
+    - swimming_pool
+    - diving
+    - skating_rink
+    - ice_skating
+    - [zoo, animal_attraction]
+    - zoo
+    - aquarium
+    - whale_watching
+    - beach
+    - beach
+    - marina
+    - sailboat
+    - pier
+    - pier_fixed
+    - campground
+    - army_tent
+    - resort
+    - lounger
+    - recreational_trail_or_path
+    - pedestrian
+    - science_attraction
+    - telescope
+    - rodeo
+    - horseshoe
+    - makerspace
+    - tools
+    - forest
+    - tree_needleleaved
+    - mountain
+    - mountain_range
+    - [river, lake]
+    - water
+    - [farm, agricultural_service]
+    - barn
+    - environmental_or_ecological_service
+    - plant
+    # lodging
+    - [hotel, lodging, private_lodging, bed_and_breakfast]
+    - bunk_beds
+    - [condominium, apartment]
+    - row_houses
+    # transport
+    - [train_station, public_transit_facility_or_service]
+    - board_train
+    - [parking, parking_lot]
+    - car_parked
+    - parking_garage
+    - car_structure
+    - [airport, air_transport_facility_or_service]
+    - airport
+    - ev_charging_station
+    - power
+    - [gas_station, fueling_station]
+    - gas
+    - ferry_service
+    - ferry
+    - ticket_office_or_booth
+    - ticket
+    - bridge
+    - bridge
+    # utilities
+    - [electric_utility_provider, public_utility, b2b_energy_and_utility_service]
+    - power
+    - water_utility_provider
+    - water_tap
+    - natural_gas_utility_provider
+    - gas
+    - television_station
+    - antenna
+    - public_fountain
+    - fountain
+    - public_plaza
+    - sign_and_pedestrian
+    - cemetery
+    - plaque
+    # offices and everything else
+    - [professional_service, corporate_or_business_office, b2b_service, b2b_office_and_professional_service, b2b_science_and_technology_service, technical_service, design_service, media_service, services_and_business, supplier_or_distributor, wholesaler]
+    - briefcase
+    - pin
+  icon-size: 0.85
+  text-field: ["get", "@name"]
+  text-font: "$font-regular"
+  text-size: 11
+  text-letter-spacing: 0.02
+  text-anchor: top
+  text-offset: [0, 0.9]
+  text-max-width: 8
+  text-optional: true
+  icon-padding: 6
+paint:
+  icon-color: "$poi-color"
+  icon-halo-color: "$halo"
+  icon-halo-width: 1.5
+  text-color: "$poi-color"
+  text-halo-color: "$halo"
+  text-halo-width: 1.5

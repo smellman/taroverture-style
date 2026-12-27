@@ -1,0 +1,28 @@
+id: divisions-division-county
+type: symbol
+source: divisions
+source-layer: division
+minzoom: 10
+maxzoom: 14
+filter:
+  - all
+  - ["==", ["get", "subtype"], "county"]
+  - ["has", "@name"]
+layout:
+  symbol-sort-key: ["-", 100, ["coalesce", ["get", "@prominence"], 0]]
+  text-field: ["get", "@name"]
+  text-font: "$font-regular"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 10
+    - 11
+    - 14
+    - 14
+  text-max-width: 8
+  text-padding: 10
+paint:
+  text-color: "#555555"
+  text-halo-color: "$halo"
+  text-halo-width: 1.5

@@ -1,0 +1,27 @@
+id: divisions-division-microhood
+type: symbol
+source: divisions
+source-layer: division
+minzoom: 16
+filter:
+  - all
+  - ["==", ["get", "subtype"], "microhood"]
+  - ["has", "@name"]
+layout:
+  text-field: ["get", "@name"]
+  text-font: "$font-regular"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 16
+    - 10
+    - 19
+    - 12
+  text-letter-spacing: 0.05
+  text-max-width: 7
+  text-padding: 12
+paint:
+  text-color: "#999999"
+  text-halo-color: "$halo"
+  text-halo-width: 1.2

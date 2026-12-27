@@ -1,0 +1,17 @@
+id: addresses-address-label
+type: symbol
+source: addresses
+source-layer: address
+minzoom: 18
+filter:
+  - has
+  - number
+layout:
+  text-field: ["get", "number"]
+  text-font: "$font-regular"
+  text-size: 10
+  text-padding: 4
+paint:
+  text-color: "#9a948d"
+  text-halo-color: "$halo"
+  text-halo-width: 1

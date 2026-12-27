@@ -1,0 +1,23 @@
+# Segments without any attributes (z13 and below in these tiles)
+id: transportation-road-lowzoom
+type: line
+source: transportation
+source-layer: segment
+minzoom: 8
+maxzoom: 14
+filter:
+  - "!"
+  - ["has", "subtype"]
+layout:
+  line-cap: round
+  line-join: round
+paint:
+  line-color: "#e4ded5"
+  line-width:
+    - interpolate
+    - ["exponential", 1.5]
+    - ["zoom"]
+    - 8
+    - 0.3
+    - 13
+    - 1.2

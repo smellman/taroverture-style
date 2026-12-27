@@ -1,0 +1,26 @@
+id: base-land
+type: fill
+source: base
+source-layer: land
+minzoom: 8
+filter:
+  - all
+  - ["==", ["geometry-type"], "Polygon"]
+  - ["match", ["get", "subtype"], [forest, grass, shrub, sand, wetland, rock], true, false]
+paint:
+  fill-color:
+    - match
+    - ["get", "subtype"]
+    - forest
+    - "#cce4bf"
+    - grass
+    - "#dceecf"
+    - shrub
+    - "#d9e7c8"
+    - sand
+    - "#f3ebd1"
+    - wetland
+    - "#d2e9e0"
+    - rock
+    - "#e4e0d9"
+    - "$background"

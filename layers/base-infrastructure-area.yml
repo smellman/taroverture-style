@@ -1,0 +1,17 @@
+id: base-infrastructure-area
+type: fill
+source: base
+source-layer: infrastructure
+minzoom: 14
+filter:
+  - all
+  - ["==", ["geometry-type"], "Polygon"]
+  - ["match", ["get", "class"], [parking, platform, bus_station, helipad], true, false]
+paint:
+  fill-color:
+    - match
+    - ["get", "class"]
+    - platform
+    - "#e0dbd4"
+    - "#ebe8e3"
+  fill-outline-color: "#dcd6ce"

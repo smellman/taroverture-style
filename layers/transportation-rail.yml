@@ -1,0 +1,23 @@
+id: transportation-rail
+type: line
+source: transportation
+source-layer: segment
+minzoom: 8
+filter:
+  - all
+  - ["==", ["get", "subtype"], "rail"]
+  - ["!", "$is-rail-tunnel"]
+layout:
+  line-join: round
+paint:
+  line-color: "$rail"
+  line-width:
+    - interpolate
+    - ["exponential", 1.4]
+    - ["zoom"]
+    - 8
+    - 0.5
+    - 13
+    - ["match", ["get", "class"], [tram, monorail, funicular], 0.8, 1.4]
+    - 18
+    - ["match", ["get", "class"], [tram, monorail, funicular], 2, 4]

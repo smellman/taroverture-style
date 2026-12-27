@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "generate_sprite": "node generate_sprite.mjs"
+    "generate_sprite": "node generate_sprite.mjs",
+    "build": "charites build style.yml docs/style.json",
+    "serve": "charites serve style.yml"
   },
   "keywords": [],
   "author": "",

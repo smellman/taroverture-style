@@ -1,0 +1,24 @@
+id: base-infrastructure-barrier
+type: line
+source: base
+source-layer: infrastructure
+minzoom: 16
+filter:
+  - all
+  - ["==", ["geometry-type"], "LineString"]
+  - ["match", ["get", "class"], [fence, wall, retaining_wall, city_wall, hedge], true, false]
+paint:
+  line-color:
+    - match
+    - ["get", "class"]
+    - hedge
+    - "#b9d6a8"
+    - "#cec8bf"
+  line-width:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 16
+    - ["match", ["get", "class"], "hedge", 1.5, 0.5]
+    - 19
+    - ["match", ["get", "class"], "hedge", 4, 1.5]

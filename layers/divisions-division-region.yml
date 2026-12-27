@@ -1,0 +1,29 @@
+id: divisions-division-region
+type: symbol
+source: divisions
+source-layer: division
+minzoom: 4
+maxzoom: 9
+filter:
+  - all
+  - ["==", ["get", "subtype"], "region"]
+  - ["has", "@name"]
+layout:
+  symbol-sort-key: ["-", 100, ["coalesce", ["get", "@prominence"], 0]]
+  text-field: ["get", "@name"]
+  text-font: "$font-regular"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 4
+    - 10
+    - 8
+    - 14
+  text-letter-spacing: 0.05
+  text-padding: 10
+  text-max-width: 8
+paint:
+  text-color: "#7a6f84"
+  text-halo-color: "$halo"
+  text-halo-width: 1.5

@@ -1,0 +1,39 @@
+id: transportation-road-label
+type: symbol
+source: transportation
+source-layer: segment
+minzoom: 13
+filter:
+  - all
+  - ["==", ["get", "subtype"], "road"]
+  - ["has", "@name"]
+  - ["!", "$is-road-indoor"]
+  # Major roads from z13, tertiary from z15, all streets from z16
+  - - step
+    - ["zoom"]
+    - ["match", ["get", "class"], [motorway, trunk, primary, secondary], true, false]
+    - 15
+    - ["match", ["get", "class"], [motorway, trunk, primary, secondary, tertiary], true, false]
+    - 16
+    - "$is-road-class"
+layout:
+  symbol-placement: line
+  symbol-spacing: 400
+  symbol-sort-key: ["-", 20, "$road-sort"]
+  text-field: ["get", "@name"]
+  text-font: "$font-regular"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 13
+    - 10
+    - 18
+    - 14
+  text-rotation-alignment: map
+  text-pitch-alignment: viewport
+  text-padding: 4
+paint:
+  text-color: "#555555"
+  text-halo-color: "$halo"
+  text-halo-width: 1.5

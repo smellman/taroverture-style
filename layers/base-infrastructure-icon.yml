@@ -1,0 +1,75 @@
+id: base-infrastructure-icon
+type: symbol
+source: base
+source-layer: infrastructure
+minzoom: 16
+# Bus stops from z16, the rest from z17
+filter:
+  - all
+  - ["==", ["geometry-type"], "Point"]
+  - ["any", [">=", ["zoom"], 17], ["match", ["get", "class"], [bus_stop, bus_station], true, false]]
+  - - match
+    - ["get", "class"]
+    - [bus_stop, bus_station, toilets, atm, post_box, drinking_water, information, viewpoint, artwork, bicycle_rental, bicycle_parking, parking, charging_station, traffic_signals, bench, fountain]
+    - true
+    - false
+layout:
+  symbol-sort-key:
+    - match
+    - ["get", "class"]
+    - [bus_stop, bus_station]
+    - 0
+    - [toilets, atm, viewpoint, information]
+    - 1
+    - [traffic_signals, bench]
+    - 3
+    - 2
+  icon-image:
+    - match
+    - ["get", "class"]
+    - [bus_stop, bus_station]
+    - board_bus
+    - toilets
+    - latrine
+    - atm
+    - atm
+    - post_box
+    - post_box
+    - drinking_water
+    - water_tap_drinkable
+    - information
+    - info_board
+    - viewpoint
+    - viewpoint
+    - artwork
+    - sculpture
+    - bicycle_rental
+    - bicycle_rental
+    - bicycle_parking
+    - bicycle_parked
+    - parking
+    - car_parked
+    - charging_station
+    - power
+    - traffic_signals
+    - traffic_signals
+    - bench
+    - bench
+    - fountain
+    - fountain
+    - pin
+  # latrine is 22x48 (kept at original size), so scale it down
+  icon-size: ["match", ["get", "class"], "toilets", 0.35, 0.8]
+paint:
+  icon-color:
+    - match
+    - ["get", "class"]
+    - [bus_stop, bus_station, bicycle_rental, bicycle_parking, parking, charging_station]
+    - "$transit"
+    - [drinking_water, fountain]
+    - "#3a8fc7"
+    - [viewpoint, artwork]
+    - "#c2508a"
+    - "#6b7480"
+  icon-halo-color: "$halo"
+  icon-halo-width: 1.5

@@ -1,0 +1,13 @@
+id: divisions-boundary-maritime
+type: line
+source: divisions
+source-layer: division_boundary
+maxzoom: 8
+filter:
+  - all
+  - ["==", ["get", "subtype"], "country"]
+  - ["==", ["get", "class"], "maritime"]
+paint:
+  line-color: "#8fb9dc"
+  line-width: 0.6
+  line-dasharray: [4, 3]

@@ -1,0 +1,21 @@
+id: transportation-rail-hatching
+type: line
+source: transportation
+source-layer: segment
+minzoom: 14
+filter:
+  - all
+  - ["==", ["get", "subtype"], "rail"]
+  - ["!", "$is-rail-tunnel"]
+  - ["match", ["get", "class"], [tram, monorail, funicular], false, true]
+paint:
+  line-color: "#ffffff"
+  line-width:
+    - interpolate
+    - ["exponential", 1.4]
+    - ["zoom"]
+    - 14
+    - 0.6
+    - 18
+    - 2
+  line-dasharray: [3, 3]

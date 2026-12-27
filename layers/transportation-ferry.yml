@@ -1,0 +1,20 @@
+id: transportation-ferry
+type: line
+source: transportation
+source-layer: segment
+minzoom: 8
+filter:
+  - ==
+  - ["get", "subtype"]
+  - water
+paint:
+  line-color: "#7fb2dd"
+  line-width:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 8
+    - 0.6
+    - 16
+    - 1.6
+  line-dasharray: [3, 2]

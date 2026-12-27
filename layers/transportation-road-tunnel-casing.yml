@@ -1,0 +1,19 @@
+id: transportation-road-tunnel-casing
+type: line
+source: transportation
+source-layer: segment
+minzoom: 12
+filter:
+  - all
+  - ["==", ["get", "subtype"], "road"]
+  - "$is-road-class"
+  - "$is-road-tunnel"
+  - ["!", "$is-road-indoor"]
+layout:
+  line-join: round
+  line-sort-key: "$road-sort"
+paint:
+  line-color: "$road-casing-color"
+  line-width: "$road-casing-width"
+  line-dasharray: [0.5, 0.25]
+  line-opacity: 0.6

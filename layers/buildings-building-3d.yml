@@ -1,0 +1,39 @@
+id: buildings-building-3d
+type: fill-extrusion
+source: buildings
+source-layer: building
+minzoom: 15
+filter:
+  - all
+  - ["!=", ["get", "has_parts"], true]
+  - ["!=", ["get", "is_underground"], true]
+paint:
+  fill-extrusion-color:
+    - interpolate
+    - ["linear"]
+    - ["coalesce", ["get", "height"], ["*", ["coalesce", ["get", "num_floors"], 2], 3.2]]
+    - 0
+    - "#e9e5df"
+    - 30
+    - "#e0ddd9"
+    - 100
+    - "#d3d7de"
+    - 300
+    - "#c3cad6"
+  fill-extrusion-height:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 15
+    - 0
+    - 15.5
+    - ["coalesce", ["get", "height"], ["*", ["coalesce", ["get", "num_floors"], 2], 3.2]]
+  fill-extrusion-base:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 15
+    - 0
+    - 15.5
+    - ["coalesce", ["get", "min_height"], ["*", ["coalesce", ["get", "min_floor"], 0], 3.2]]
+  fill-extrusion-opacity: 0.85

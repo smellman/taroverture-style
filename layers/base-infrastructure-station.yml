@@ -1,0 +1,55 @@
+id: base-infrastructure-station
+type: symbol
+source: base
+source-layer: infrastructure
+minzoom: 13
+# Railway stations from z13, subway stations and ferry terminals from z15
+filter:
+  - all
+  - ["==", ["geometry-type"], "Point"]
+  - ["has", "@name"]
+  - - step
+    - ["zoom"]
+    - ["==", ["get", "class"], "railway_station"]
+    - 15
+    - ["match", ["get", "class"], [railway_station, subway_station, ferry_terminal], true, false]
+layout:
+  symbol-sort-key: ["match", ["get", "class"], "railway_station", 0, 1]
+  icon-image:
+    - match
+    - ["get", "class"]
+    - subway_station
+    - board_subway
+    - ferry_terminal
+    - board_ferry
+    - board_train
+  icon-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 13
+    - 0.75
+    - 16
+    - 1
+  text-field: ["get", "@name"]
+  text-font: "$font-bold"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 13
+    - 10
+    - 16
+    - 13
+  text-anchor: top
+  text-offset: [0, 0.9]
+  text-max-width: 8
+  text-optional: true
+  text-padding: 6
+paint:
+  icon-color: "$transit"
+  icon-halo-color: "$halo"
+  icon-halo-width: 1.5
+  text-color: "$transit-label"
+  text-halo-color: "$halo"
+  text-halo-width: 1.5

@@ -1,0 +1,21 @@
+id: base-land-tree-row
+type: line
+source: base
+source-layer: land
+minzoom: 16
+filter:
+  - all
+  - ["==", ["geometry-type"], "LineString"]
+  - ["==", ["get", "class"], "tree_row"]
+layout:
+  line-cap: round
+paint:
+  line-color: "#b9d9a6"
+  line-width:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 16
+    - 2
+    - 19
+    - 6

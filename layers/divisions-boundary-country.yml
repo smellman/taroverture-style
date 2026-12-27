@@ -1,0 +1,25 @@
+id: divisions-boundary-country
+type: line
+source: divisions
+source-layer: division_boundary
+filter:
+  - all
+  - ["==", ["get", "subtype"], "country"]
+  - ["==", ["get", "class"], "land"]
+layout:
+  line-join: round
+  line-cap: round
+paint:
+  line-color: "$boundary"
+  line-width:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 0
+    - 0.5
+    - 4
+    - 1
+    - 8
+    - 1.6
+    - 14
+    - 2.4

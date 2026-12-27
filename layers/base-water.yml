@@ -1,0 +1,10 @@
+id: base-water
+type: fill
+source: base
+source-layer: water
+filter:
+  - ==
+  - ["geometry-type"]
+  - Polygon
+paint:
+  fill-color: "$water"

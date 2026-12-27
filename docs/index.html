@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>taroverture style</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    #map {
+      position: absolute;
+      inset: 0;
+    }
+    .title {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      color: #333;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .title a {
+      margin-left: 8px;
+      color: #2f6fbf;
+      font-size: 12px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="title">
+    taroverture style
+    <a href="./style.json" target="_blank" rel="noopener">style.json</a>
+  </div>
+  <script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
+    import { Protocol } from 'https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/+esm';
+
+    // Let MapLibre read the style's pmtiles:// sources
+    const protocol = new Protocol();
+    maplibregl.addProtocol('pmtiles', protocol.tile);
+
+    // center and zoom come from style.json; the URL hash overrides them
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: './style.json',
+      hash: true,
+      maxPitch: 85,
+    });
+
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+    map.addControl(new maplibregl.GlobeControl(), 'top-right');
+    map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), 'top-right');
+    map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
+  </script>
+</body>
+</html>

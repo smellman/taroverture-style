@@ -1,0 +1,32 @@
+id: base-land-use-label
+type: symbol
+source: base
+source-layer: land_use
+minzoom: 15
+filter:
+  - all
+  - ["==", ["geometry-type"], "Polygon"]
+  - ["match", ["get", "subtype"], [park, cemetery, education, medical, recreation, religious], true, false]
+  - ["has", "@name"]
+layout:
+  text-field: ["get", "@name"]
+  text-font: "$font-regular"
+  text-size:
+    - interpolate
+    - ["linear"]
+    - ["zoom"]
+    - 15
+    - 10
+    - 18
+    - 13
+  text-max-width: 7
+  text-padding: 8
+paint:
+  text-color:
+    - match
+    - ["get", "subtype"]
+    - [park, cemetery, recreation]
+    - "$park-label"
+    - "$label-light"
+  text-halo-color: "$halo"
+  text-halo-width: 1.5
