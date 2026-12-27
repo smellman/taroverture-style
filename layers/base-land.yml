@@ -12,7 +12,7 @@ paint:
     - match
     - ["get", "subtype"]
     - forest
-    - "#cce4bf"
+    - "$forest"
     - grass
     - "#dceecf"
     - shrub

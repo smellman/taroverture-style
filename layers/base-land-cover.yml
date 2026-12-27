@@ -7,7 +7,7 @@ paint:
     - match
     - ["get", "subtype"]
     - forest
-    - "#d4e8c9"
+    - "$forest-low"
     - shrub
     - "#e0ead0"
     - grass
